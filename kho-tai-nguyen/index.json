@@ -97,8 +97,7 @@
       "so_mau": 22,
       "palette": "styles/dem-dong-a/palette.json",
       "assets": [
-        "styles/dem-dong-a/assets/dem-dong-a-art.png",
-        "styles/dem-dong-a/assets/dem-dong-a-art.svg"
+        "styles/dem-dong-a/assets/dem-dong-a-art.png"
       ],
       "so_do": "styles/dem-dong-a/README.md"
     },
@@ -110,6 +109,7 @@
       "palette": "styles/tech-hud/palette.json",
       "assets": [
         "styles/tech-hud/assets/tech-hud-bg.png",
+        "styles/tech-hud/assets/tech-hud-content-bg.png",
         "styles/tech-hud/assets/tech-hud-hud.png",
         "styles/tech-hud/assets/tech-hud-hud.svg",
         "styles/tech-hud/assets/tech-hud-orb.png"

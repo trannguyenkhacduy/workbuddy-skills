@@ -70,12 +70,19 @@ Giữ nguyên **7 lớp + 3 lớp chiều sâu + tỷ lệ 80/20 lạnh–ấm**
 - Cỡ chữ: tiêu đề 84–96, kicker 32, phụ đề 32. Font **Arial** (thiết kế gốc không dùng serif).
 - Bắt buộc `fontFamily: 'Arial', eaFontFamily: 'Arial'` ở style `<Slide>` — xem `quy-tac-ky-thuat.md` mục 3.
 
-## 6. Bản dựng lại bằng slidep (đã chạy thử: `page append` ok, `check_pptx.py` ĐẠT)
+## 6. Bản dựng lại bằng slidep (đã chạy thử: `page append` 2/2, `check_pptx.py` ĐẠT, lint 0 diagnostics)
 
-Hai tệp mẫu dùng ngay được (không cần chép code):
+**Hình là ảnh raster thật, không vẽ lại bằng khối vector.** Bản đầu dựng lại hình bằng `<path>`/`<polygon>` (30 KB SVG) nhưng nhìn ra ngay là hình ghép; bản hiện tại dùng ảnh PNG:
 
-- `references/mau-slide/dem-dong-a-art.slide` — hình thuần (7 lớp, ~30 KB SVG nhúng), dùng làm nền/hình nền.
-- `references/mau-slide/dem-dong-a-cover.slide` — hình + dải tối dưới + khối tiêu đề (kicker 32 / tiêu đề 96 / phụ đề 32).
+- `../kho-tai-nguyen/styles/dem-dong-a/assets/dem-dong-a-art.png` — ảnh 1920×1080 (16:9).
+- Nguồn ảnh: **sinh bằng mô hình tạo ảnh** (image-to-image) từ chính ảnh thiết kế Canva gốc (ảnh xem trước 1024×576) — giữ đúng 7 lớp, màu và bố cục nhưng ở độ phân giải cao hơn, không chữ, không viền. Muốn đổi chủ đề thì sinh ảnh mới theo bảng "ô cần thay" ở mục 4 rồi thay tệp PNG.
+
+Hai tệp mẫu dùng ngay (ảnh nhúng data URI nên tệp tự chứa, không phụ thuộc đường dẫn):
+
+| Tệp | Nội dung |
+|---|---|
+| `references/mau-slide/dem-dong-a-art.slide` | Ảnh tràn viền 1280×720, không chữ — dùng làm hình nền |
+| `references/mau-slide/dem-dong-a-cover.slide` | Ảnh + dải tối dưới + khối tiêu đề (kicker 32 / tiêu đề 96 / phụ đề 32) |
 
 ```bash
 slidep page append "<file>.pptx" --dsl-file "<skill>/references/mau-slide/dem-dong-a-cover.slide"
@@ -84,6 +91,7 @@ slidep page append "<file>.pptx" --dsl-file "<skill>/references/mau-slide/dem-do
 Phần chữ của bản bìa chỉ gồm 2 khối, thay chữ là dùng lại:
 
 ```jsx
+<Image src='data:image/jpeg;base64,…' style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 720 }} />
 <Box style={{ position: 'absolute', left: 0, top: 380, width: 1280, height: 340, background: 'linear-gradient(180deg, rgba(4,42,62,0) 0%, rgba(4,42,62,0.88) 46%, #042a3e 100%)' }} />
 <Box style={{ position: 'absolute', left: 64, top: 418, width: 900, flexDirection: 'column' }}>
   <Text style={{ fontSize: 32, fontWeight: 700, letterSpacing: 4, color: '#f2a35e', lineHeight: 1.2 }}>CHUYÊN ĐỀ VĂN HOÁ</Text>
@@ -92,8 +100,6 @@ Phần chữ của bản bìa chỉ gồm 2 khối, thay chữ là dùng lại:
 </Box>
 ```
 
-Bản dựng "phẳng hoá" texture (không có nhũ, không có gradient bên trong mào sóng) nhưng giữ 7 lớp, màu và bố cục. Muốn giống 100%: dùng ảnh PNG gốc của thiết kế làm nền tràn viền (`<Image>`), rồi phủ dải tối + chữ như trên.
-
 ## 7. Lưu ý khi dùng lại
 
 - **Giữ 3 thứ**: 3 lớp chiều sâu, tỷ lệ 80/20 lạnh–ấm, nét cong + vân mảnh. Đổi quá 2 trong 3 là mất chất.
@@ -101,3 +107,4 @@ Bản dựng "phẳng hoá" texture (không có nhũ, không có gradient bên t
 - **Nếu thay bằng ảnh thật**: ảnh nền trong suốt (PNG), ánh sáng một chiều, tông lạnh; không đặt ảnh nhiều chi tiết vào vùng chữ.
 - **Giữ tỷ lệ**: chủ thể chiếm ~40–45% bề ngang, cao 70–80% trang; tiền cảnh chiếm 1/3 dưới; điểm sáng đối trọng nằm ở 1/5 ngang – 1/4 dọc.
 - **Không nhồi thêm vật thể**: 1 chủ thể, 1 điểm sáng, 1 cành, 3 vật bay, 1 dải tiền cảnh — hết.
+- **Không vẽ lại hình bằng khối vector**: dùng `dem-dong-a-art.png`; đổi chủ đề thì sinh ảnh mới theo mục 4.

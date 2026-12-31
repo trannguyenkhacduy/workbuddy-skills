@@ -23,7 +23,7 @@ Mở phiên WorkBuddy mới để danh mục skill nạp lại.
 | `anti-echo-content-intelligence` | Chặn hướng dẫn, lời tự bình, nội dung lặp lọt vào sản phẩm |
 | `ppt-mono-evidence` | PPT monochrom kèm slide bằng chứng trước/sau và bản HTML tương tác |
 | `canva-presentation` | Slide kiểu Canva Education (bento, bold geometric, pastel, notebook, retro, editorial, clean, colorful, minh hoạ đêm Đông Á, tech HUD) xuất thẳng ra .pptx, có script kiểm tra cỡ chữ và font |
-| `kho-tai-nguyen` | Kho tài nguyên dùng chung của 10 phong cách đã phân tích: palette .gpl/.css/.json/.txt, hình SVG + PNG, mẫu .pptx — dùng được trong Canva, Figma, Photoshop, PowerPoint, Word, web |
+| `kho-tai-nguyen` | Kho tài nguyên dùng chung của 10 phong cách đã phân tích: palette .gpl/.css/.json/.txt, ảnh PNG sinh bằng mô hình tạo ảnh (nền bìa, nền nội dung, quả cầu tách nền), mẫu .pptx — dùng được trong Canva, Figma, Photoshop, PowerPoint, Word, web |
 | `tieuluan-doan-format` | Chuẩn trình bày tiểu luận, đồ án, báo cáo |
 | `chinh-sua-van-ban` | Sửa nhanh văn bản Word theo yêu cầu ngắn |
 | `scope-discipline` | Làm A thì chỉ giao A |

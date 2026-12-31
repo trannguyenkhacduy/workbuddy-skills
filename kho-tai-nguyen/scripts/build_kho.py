@@ -123,15 +123,15 @@ DOCS = {
 EXTRA = {
     'dem-dong-a': {
         'assets': [
-            ('assets/dem-dong-a-art.svg', 'Hình nền đầy đủ 1280×720 (vector) — 7 lớp: trời, sao, trăng, cành hoa, lầu, én, sóng'),
-            ('assets/dem-dong-a-art.png', 'Bản PNG 1280×720 của hình trên'),
+            ('assets/dem-dong-a-art.png', 'Ảnh nền 1920×1080 (raster) — sinh bằng mô hình tạo ảnh từ ảnh thiết kế Canva gốc; 7 lớp: trời, sao, trăng, cành hoa, lầu, én, sóng'),
         ],
         'mau_slide': ['dem-dong-a-art.slide', 'dem-dong-a-cover.slide'],
         'pptx': 'dem-dong-a.pptx (2 trang: hình thuần + bìa có chữ)',
     },
     'tech-hud': {
         'assets': [
-            ('assets/tech-hud-bg.png', 'Ảnh nền bìa 1920×1080 (raster) — quầng sáng, mạng lưới, quả cầu, vòng vỡ, bụi sáng; sinh bằng mô hình tạo ảnh từ ảnh tham chiếu của template'),
+            ('assets/tech-hud-bg.png', 'Ảnh nền bìa 1920×1080 (raster) — quầng sáng, mạng lưới, quả cầu, vòng vỡ, bụi sáng + thanh HUD dưới; sinh bằng mô hình tạo ảnh từ ảnh tham chiếu của template'),
+            ('assets/tech-hud-content-bg.png', 'Ảnh nền trang nội dung 1920×1080 (raster) — nền navy, mạng lưới mờ, quầng teal, HUD dưới'),
             ('assets/tech-hud-orb.png', 'Quả cầu tách riêng 640×640, nền trong suốt (viền alpha mờ) — dùng cho trang nội dung'),
             ('assets/tech-hud-hud.svg', 'Thanh HUD dưới tách riêng (1280×64, vector, nền trong suốt)'),
             ('assets/tech-hud-hud.png', 'Bản PNG của thanh HUD'),

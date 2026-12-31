@@ -39,7 +39,6 @@ Tệp: `palette.gpl` (GIMP/Inkscape/Krita), `palette.css` (biến CSS), `palette
 
 ## Tài nguyên
 
-- `assets/dem-dong-a-art.svg` — Hình nền đầy đủ 1280×720 (vector) — 7 lớp: trời, sao, trăng, cành hoa, lầu, én, sóng
-- `assets/dem-dong-a-art.png` — Bản PNG 1280×720 của hình trên
+- `assets/dem-dong-a-art.png` — Ảnh nền 1920×1080 (raster) — sinh bằng mô hình tạo ảnh từ ảnh thiết kế Canva gốc; 7 lớp: trời, sao, trăng, cành hoa, lầu, én, sóng
 
 Ảnh xem trước: `preview.png` (mô phỏng bố cục có chữ, 1280×720).

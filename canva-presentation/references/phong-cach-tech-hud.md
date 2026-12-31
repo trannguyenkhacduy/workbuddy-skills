@@ -68,17 +68,20 @@ Trang nội dung giữ nguyên lớp 1, 2, 5, 7 và chỉ đổi phần giữa: 
 - Không đặt thân bài lên quả cầu; không dùng 2 vật phát sáng trên cùng một trang.
 - **Bắt buộc** `fontFamily: 'Arial', eaFontFamily: 'Arial'` trên `<Slide style>` (chữ Việt hai dấu — xem `quy-tac-ky-thuat.md` mục 3).
 
-## 6. Bản dựng lại bằng slidep (đã chạy thử: `page append` 4/4, `check_pptx.py` ĐẠT — 24–99 pt, chỉ Arial)
+## 6. Bản dựng lại bằng slidep (đã chạy thử: `page append` 4/4, lint 0 diagnostics, `check_pptx.py` ĐẠT — 24–99 pt, chỉ Arial)
 
-**Quả cầu là ảnh raster thật, không phải hình vẽ bằng khối.** Bản đầu dựng quả cầu bằng `<circle>` + ellipse chồng nhau và bị nhìn ra ngay là "khối ghép"; bản hiện tại dùng ảnh PNG:
+**Toàn bộ hình là ảnh raster thật — không còn khối vector nào trong slide** (kể cả mạng lưới và thanh HUD, cả hai đã nằm sẵn trong ảnh nền):
 
-- `../kho-tai-nguyen/styles/tech-hud/assets/tech-hud-bg.png` — ảnh nền bìa 1920×1080 (quầng sáng + mạng lưới + quả cầu + vòng vỡ + bụi sáng).
-- `../kho-tai-nguyen/styles/tech-hud/assets/tech-hud-orb.png` — quả cầu tách riêng 640×640, nền trong suốt (viền alpha mờ), dùng cho trang nội dung.
-- `../kho-tai-nguyen/styles/tech-hud/assets/tech-hud-hud.svg` / `.png` — thanh HUD dưới (vector, nét thẳng — giữ được).
+| Tệp trong `../kho-tai-nguyen/styles/tech-hud/assets/` | Dùng cho |
+|---|---|
+| `tech-hud-bg.png` (1920×1080) | Nền bìa: quầng + mạng lưới + quả cầu + vòng vỡ + bụi sáng + thanh HUD dưới |
+| `tech-hud-content-bg.png` (1920×1080) | Nền trang nội dung: navy + mạng lưới mờ + quầng teal góc phải trên + HUD dưới |
+| `tech-hud-orb.png` (640×640, nền trong suốt) | Quả cầu đặt ở góc/giữa trang nội dung |
+| `tech-hud-hud.svg` / `.png` | Thanh HUD tách riêng (nét thẳng) khi cần ghép vào tệp khác |
 
-Nguồn ảnh: ảnh gốc của template nằm sau trang Canva chặn tải (Cloudflare) nên không trích xuất được; ảnh được **sinh bằng mô hình tạo ảnh** từ ảnh tham chiếu của template (cắt từ ảnh xem trước), rồi cắt tròn + làm mờ viền bằng PIL. Vì là ảnh raster, muốn đổi màu quầng/chủ thể thì sinh lại ảnh chứ đừng đổi hex trong code.
+Nguồn ảnh: ảnh gốc của template nằm sau trang Canva chặn tải nên không trích xuất được; cả ba ảnh được **sinh bằng mô hình tạo ảnh** (image-to-image) từ ảnh tham chiếu của template (cắt từ ảnh xem trước), sau đó cắt/làm mờ viền bằng PIL. Muốn đổi màu quầng/chủ thể thì sinh ảnh mới.
 
-Trong `.slide`, ảnh được nhúng thẳng bằng data URI (`<Image src='data:image/...' />`) để tệp mẫu tự chứa, không phụ thuộc đường dẫn:
+Trong `.slide`, ảnh nhúng data URI (`<Image src='data:image/…' />`) để tệp mẫu tự chứa:
 
 ```jsx
 <Image src='data:image/jpeg;base64,…' style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 720 }} />
@@ -88,10 +91,10 @@ Bốn tệp dùng ngay trong `references/mau-slide/`:
 
 | Tệp | Nội dung |
 |---|---|
-| `tech-hud-cover.slide` | Bìa: ảnh nền raster + topbar + tiêu đề 132 + phụ đề + CTA + HUD |
-| `tech-hud-content.slide` | Nội dung: tiêu đề + 2 cột chữ trái, 2 thẻ ảnh phải, quả cầu PNG góc phải trên |
-| `tech-hud-split.slide` | Nội dung: ảnh trái, tiêu đề + tiểu mục + đoạn phải, quả cầu PNG góc trái dưới |
-| `tech-hud-section.slide` | Chuyển mục: quả cầu PNG giữa trang, tiêu đề 96, dòng phụ 32 |
+| `tech-hud-cover.slide` | Nền bìa + topbar + tiêu đề 132 + phụ đề + CTA |
+| `tech-hud-content.slide` | Nền nội dung + quả cầu góc phải trên + tiêu đề + 2 cột chữ trái + 2 thẻ ảnh phải |
+| `tech-hud-split.slide` | Nền nội dung + quả cầu góc trái dưới + ảnh trái + tiêu đề/tiểu mục/đoạn phải |
+| `tech-hud-section.slide` | Nền nội dung + quả cầu giữa trang + tiêu đề 96 + dòng phụ 32 |
 
 ```bash
 slidep page append "<file>.pptx" --dsl-file "<skill>/references/mau-slide/tech-hud-cover.slide"
@@ -104,5 +107,5 @@ Giới hạn: template gốc dùng font display kỹ thuật (nét vuông, cắt
 - **Giữ 3 thứ**: nền gần đen + 1 điểm sáng duy nhất, khung trên–dưới (topbar + HUD), tương phản trắng/cyan trên tối. Đổi quá 2 là mất chất.
 - **Không đổi sang nền sáng** và không tăng số vật phát sáng.
 - **Ảnh thật**: chọn ảnh tông lạnh, nền tối hoặc đã cắt nền; bo góc 14px; tránh ảnh sáng trắng vì sẽ phá "đêm".
-- **Không vẽ lại quả cầu bằng khối vector**: dùng `tech-hud-orb.png` / `tech-hud-bg.png` trong kho; cần màu khác thì sinh ảnh mới.
+- **Không vẽ lại hình bằng khối vector**: dùng `tech-hud-bg.png`, `tech-hud-content-bg.png`, `tech-hud-orb.png`; cần màu khác thì sinh ảnh mới.
 - **Giữ tỷ lệ**: quả cầu bìa ~28% bề ngang; tiêu đề rộng 70–80% trang; HUD cách đáy ~8%; topbar cách đỉnh ~5%.

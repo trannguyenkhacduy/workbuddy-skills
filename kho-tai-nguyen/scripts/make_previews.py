@@ -37,6 +37,8 @@ def hex2rgb(h):
 def preview_dem_dong_a():
     p = os.path.join(KHO, 'styles', 'dem-dong-a')
     im = Image.open(os.path.join(p, 'assets', 'dem-dong-a-art.png')).convert('RGB')
+    if im.size != (1280, 720):
+        im = im.resize((1280, 720), Image.LANCZOS)
     # dai toi duoi (mo phong gradient 180deg: 0 -> .88 -> 1)
     scrim = Image.new('RGB', (1280, 340), hex2rgb('#042a3e'))
     mask = Image.new('L', (1280, 340))

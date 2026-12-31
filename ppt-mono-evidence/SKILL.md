@@ -8,6 +8,8 @@ agent_created: true
 
 > **Luật chống mùi AI dùng chung:** lời thuyết trình, tiêu đề slide và phần dẫn chuyện phải theo `../ai-tell-audit/references/luat-vang-cho-video.md`. Riêng slide: tiêu đề nêu vấn đề/kết quả cụ thể, không dùng nhãn rỗng kiểu "Tổng quan", "Giải pháp"; không kết bằng lời cảm ơn sáo.
 
+> **Bố cục học từ Canva Education:** bộ bố cục và thứ tự slide chuẩn ở `../canva-presentation/references/bo-cuc-slide.md`. Dùng ngay trong monochrom (không lấy màu, chỉ lấy hình học và thứ tự): `bento` — ô chữ nhật không đều, mỗi ô một ý, xen ô đặc `#111111` và ô `#F2F2F2`; `split` 55/45 — ảnh/sơ đồ một bên, 2–3 ý một bên; `big-number` — số liệu 96–140 DSL kèm một dòng nguồn; `timeline` — 4 thẻ bước; `quote` — trích dẫn Times New Roman 60 DSL với thanh dọc bên trái. Cần bản nhiều màu kiểu Canva (pastel, retro, editorial, notebook...) thì dùng skill `canva-presentation`.
+
 Skill này tạo **hai sản phẩm đồng bộ từ cùng một nội dung**:
 1. Tệp PowerPoint `.pptx` (dựng bằng pipeline chính thức của WorkBuddy qua skill `workbuddy-pptx` và `slidep` DSL, có hiệu ứng `<Animation>` thật trong chế độ trình chiếu).
 2. Tệp HTML tương tác độc lập `.html` (sinh bằng script kèm theo từ cùng `deck_plan.json`, mở bằng trình duyệt bất kỳ không cần server, ảnh nhúng sẵn base64).

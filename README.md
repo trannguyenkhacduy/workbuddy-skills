@@ -22,6 +22,7 @@ Mở phiên WorkBuddy mới để danh mục skill nạp lại.
 | `human-prose-vn` | Văn tiếng Việt có mạch, ít dấu vết máy viết |
 | `anti-echo-content-intelligence` | Chặn hướng dẫn, lời tự bình, nội dung lặp lọt vào sản phẩm |
 | `ppt-mono-evidence` | PPT monochrom kèm slide bằng chứng trước/sau và bản HTML tương tác |
+| `canva-presentation` | Slide kiểu Canva Education (bento, bold geometric, pastel, notebook, retro, editorial, clean, colorful) xuất thẳng ra .pptx, có script kiểm tra cỡ chữ và font |
 | `tieuluan-doan-format` | Chuẩn trình bày tiểu luận, đồ án, báo cáo |
 | `chinh-sua-van-ban` | Sửa nhanh văn bản Word theo yêu cầu ngắn |
 | `scope-discipline` | Làm A thì chỉ giao A |

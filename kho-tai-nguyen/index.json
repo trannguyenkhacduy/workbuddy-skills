@@ -1,0 +1,122 @@
+{
+  "ten": "Kho tai nguyen da phan tich",
+  "cap_nhat": "2026-12-31",
+  "dinh_dang": {
+    "palette": [
+      "json",
+      "gpl (GIMP/Inkscape/Krita)",
+      "css",
+      "txt (hex tran)"
+    ],
+    "hinh": [
+      "svg (vector)",
+      "png (1280x720)"
+    ],
+    "slide": [
+      "pptx (PowerPoint/Google Slides/Keynote)",
+      "slide (slidep)"
+    ]
+  },
+  "styles": [
+    {
+      "id": "bento",
+      "ten": "Bento / Shape Theory",
+      "mo_ta": "Ô chữ nhật bo góc không đều, mỗi ô một ý, xen ô đặc và ô trắng.",
+      "so_mau": 7,
+      "palette": "styles/bento/palette.json",
+      "assets": [],
+      "so_do": "styles/bento/README.md"
+    },
+    {
+      "id": "bold-geo",
+      "ten": "Bold Geometric",
+      "mo_ta": "Chữ cực lớn, góc vuông, mảng màu đặc, tương phản cao.",
+      "so_mau": 5,
+      "palette": "styles/bold-geo/palette.json",
+      "assets": [],
+      "so_do": "styles/bold-geo/README.md"
+    },
+    {
+      "id": "pastel",
+      "ten": "Pastel Handdrawn",
+      "mo_ta": "Nền off-white, 3 màu pastel, bo tròn lớn, khối mềm.",
+      "so_mau": 6,
+      "palette": "styles/pastel/palette.json",
+      "assets": [],
+      "so_do": "styles/pastel/README.md"
+    },
+    {
+      "id": "notebook",
+      "ten": "Notebook / Lined",
+      "mo_ta": "Nền giấy có dòng kẻ, ghi chú, dải highlighter sau từ khoá.",
+      "so_mau": 6,
+      "palette": "styles/notebook/palette.json",
+      "assets": [],
+      "so_do": "styles/notebook/README.md"
+    },
+    {
+      "id": "retro",
+      "ten": "Retro / Vintage",
+      "mo_ta": "Kem – nâu – cam đất, viền dày, chữ serif đậm.",
+      "so_mau": 6,
+      "palette": "styles/retro/palette.json",
+      "assets": [],
+      "so_do": "styles/retro/README.md"
+    },
+    {
+      "id": "editorial",
+      "ten": "Editorial / Opt-Out",
+      "mo_ta": "Serif tiêu đề, nền off-white, đường kẻ mảnh, cột chữ hẹp.",
+      "so_mau": 4,
+      "palette": "styles/editorial/palette.json",
+      "assets": [],
+      "so_do": "styles/editorial/README.md"
+    },
+    {
+      "id": "clean",
+      "ten": "Clean Minimal Academic",
+      "mo_ta": "Trắng/xám nhạt, 1 màu nhấn, nhiều khoảng trắng, biểu đồ là chính.",
+      "so_mau": 5,
+      "palette": "styles/clean/palette.json",
+      "assets": [],
+      "so_do": "styles/clean/README.md"
+    },
+    {
+      "id": "colorful",
+      "ten": "Colorful Illustrative",
+      "mo_ta": "Nền trắng, 4–5 màu tươi, bo tròn, badge/sticker.",
+      "so_mau": 6,
+      "palette": "styles/colorful/palette.json",
+      "assets": [],
+      "so_do": "styles/colorful/README.md"
+    },
+    {
+      "id": "dem-dong-a",
+      "ten": "Minh hoạ đêm Đông Á",
+      "mo_ta": "Nền trời đêm teal, chủ thể công trình giữa trang, tiền cảnh sóng/mây, 1 điểm sáng đối trọng.",
+      "so_mau": 22,
+      "palette": "styles/dem-dong-a/palette.json",
+      "assets": [
+        "styles/dem-dong-a/assets/dem-dong-a-art.png",
+        "styles/dem-dong-a/assets/dem-dong-a-art.svg"
+      ],
+      "so_do": "styles/dem-dong-a/README.md"
+    },
+    {
+      "id": "tech-hud",
+      "ten": "Đêm xanh công nghệ (HUD)",
+      "mo_ta": "Nền navy gần đen, 1 vật phát sáng giữa trang, tiêu đề in hoa khổng lồ đè lên, topbar + HUD dưới, nhấn cyan.",
+      "so_mau": 19,
+      "palette": "styles/tech-hud/palette.json",
+      "assets": [
+        "styles/tech-hud/assets/tech-hud-bg.png",
+        "styles/tech-hud/assets/tech-hud-bg.svg",
+        "styles/tech-hud/assets/tech-hud-hud.png",
+        "styles/tech-hud/assets/tech-hud-hud.svg",
+        "styles/tech-hud/assets/tech-hud-orb.png",
+        "styles/tech-hud/assets/tech-hud-orb.svg"
+      ],
+      "so_do": "styles/tech-hud/README.md"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "dem-dong-a",
+  "ten": "Minh hoạ đêm Đông Á",
+  "mo_ta": "Nền trời đêm teal, chủ thể công trình giữa trang, tiền cảnh sóng/mây, 1 điểm sáng đối trọng.",
+  "mau": [
+    {
+      "vai_tro": "Trời đêm (nền)",
+      "hex": "#042a3e"
+    },
+    {
+      "vai_tro": "Trời đêm 2",
+      "hex": "#0a3549"
+    },
+    {
+      "vai_tro": "Trời đêm 3",
+      "hex": "#0f3c52"
+    },
+    {
+      "vai_tro": "Xanh chàm (sóng tối)",
+      "hex": "#33477f"
+    },
+    {
+      "vai_tro": "Xanh chàm 2",
+      "hex": "#354f81"
+    },
+    {
+      "vai_tro": "Xanh chàm 3",
+      "hex": "#445b8a"
+    },
+    {
+      "vai_tro": "Xanh tím sáng",
+      "hex": "#5b78a6"
+    },
+    {
+      "vai_tro": "Xanh tím sáng 2",
+      "hex": "#6f86c4"
+    },
+    {
+      "vai_tro": "Xanh tím sáng 3",
+      "hex": "#728ec7"
+    },
+    {
+      "vai_tro": "Teal ngọc",
+      "hex": "#6fa3a4"
+    },
+    {
+      "vai_tro": "Teal ngọc 2",
+      "hex": "#7b9cb6"
+    },
+    {
+      "vai_tro": "Teal ngọc 3",
+      "hex": "#a8cad5"
+    },
+    {
+      "vai_tro": "Kem – vàng",
+      "hex": "#e9e4cb"
+    },
+    {
+      "vai_tro": "Kem – vàng 2",
+      "hex": "#e1ddc2"
+    },
+    {
+      "vai_tro": "Trăng",
+      "hex": "#fff4a8"
+    },
+    {
+      "vai_tro": "Vàng nhạt",
+      "hex": "#fbe59d"
+    },
+    {
+      "vai_tro": "Cam san hô",
+      "hex": "#f07a4f"
+    },
+    {
+      "vai_tro": "Cam san hô 2",
+      "hex": "#ee8259"
+    },
+    {
+      "vai_tro": "Cam san hô 3",
+      "hex": "#c48163"
+    },
+    {
+      "vai_tro": "Hồng anh đào",
+      "hex": "#f18fb6"
+    },
+    {
+      "vai_tro": "Hồng anh đào 2",
+      "hex": "#ee8cb8"
+    },
+    {
+      "vai_tro": "Hồng nhạt",
+      "hex": "#f7b0cc"
+    }
+  ]
+}

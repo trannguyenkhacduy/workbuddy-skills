@@ -1,0 +1,31 @@
+{
+  "id": "notebook",
+  "ten": "Notebook / Lined",
+  "mo_ta": "Nền giấy có dòng kẻ, ghi chú, dải highlighter sau từ khoá.",
+  "mau": [
+    {
+      "vai_tro": "Nền giấy",
+      "hex": "#e1e6d9"
+    },
+    {
+      "vai_tro": "Nền giấy 2",
+      "hex": "#f7f3ef"
+    },
+    {
+      "vai_tro": "Chữ (mực)",
+      "hex": "#281f16"
+    },
+    {
+      "vai_tro": "Highlighter",
+      "hex": "#fbc424"
+    },
+    {
+      "vai_tro": "Nhấn xanh",
+      "hex": "#6996f3"
+    },
+    {
+      "vai_tro": "Đường kẻ",
+      "hex": "#c9d2bd"
+    }
+  ]
+}

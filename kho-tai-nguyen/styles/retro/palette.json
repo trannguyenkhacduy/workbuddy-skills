@@ -1,0 +1,31 @@
+{
+  "id": "retro",
+  "ten": "Retro / Vintage",
+  "mo_ta": "Kem – nâu – cam đất, viền dày, chữ serif đậm.",
+  "mau": [
+    {
+      "vai_tro": "Nền (kem)",
+      "hex": "#f5e7d5"
+    },
+    {
+      "vai_tro": "Chữ (nâu đậm)",
+      "hex": "#3f382f"
+    },
+    {
+      "vai_tro": "Nhấn 1 (cam cháy)",
+      "hex": "#d07b43"
+    },
+    {
+      "vai_tro": "Nhấn 2 (đỏ gạch)",
+      "hex": "#972e29"
+    },
+    {
+      "vai_tro": "Nhấn 3 (mù tạt)",
+      "hex": "#f5aa12"
+    },
+    {
+      "vai_tro": "Phụ (taupe)",
+      "hex": "#776f66"
+    }
+  ]
+}

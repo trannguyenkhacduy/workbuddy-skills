@@ -1,0 +1,83 @@
+{
+  "id": "tech-hud",
+  "ten": "Đêm xanh công nghệ (HUD)",
+  "mo_ta": "Nền navy gần đen, 1 vật phát sáng giữa trang, tiêu đề in hoa khổng lồ đè lên, topbar + HUD dưới, nhấn cyan.",
+  "mau": [
+    {
+      "vai_tro": "Nền đen navy",
+      "hex": "#060d19"
+    },
+    {
+      "vai_tro": "Nền navy 2",
+      "hex": "#0a1c30"
+    },
+    {
+      "vai_tro": "Nền navy 3",
+      "hex": "#0d233b"
+    },
+    {
+      "vai_tro": "Quầng teal",
+      "hex": "#0d5873"
+    },
+    {
+      "vai_tro": "Quầng teal 2",
+      "hex": "#167186"
+    },
+    {
+      "vai_tro": "Quầng teal 3",
+      "hex": "#1c7384"
+    },
+    {
+      "vai_tro": "Cầu lõi",
+      "hex": "#06296a"
+    },
+    {
+      "vai_tro": "Cầu giữa",
+      "hex": "#0a4a94"
+    },
+    {
+      "vai_tro": "Cầu giữa 2",
+      "hex": "#0c7fb2"
+    },
+    {
+      "vai_tro": "Cầu viền",
+      "hex": "#22c6e0"
+    },
+    {
+      "vai_tro": "Cầu sáng",
+      "hex": "#9df6ff"
+    },
+    {
+      "vai_tro": "Vòng vỡ",
+      "hex": "#d3dadc"
+    },
+    {
+      "vai_tro": "Bụi sáng",
+      "hex": "#c7dde2"
+    },
+    {
+      "vai_tro": "Trắng chữ",
+      "hex": "#ffffff"
+    },
+    {
+      "vai_tro": "Trắng chữ 2",
+      "hex": "#f2fbfd"
+    },
+    {
+      "vai_tro": "Xám xanh chữ phụ",
+      "hex": "#a9b9c4"
+    },
+    {
+      "vai_tro": "Xám xanh 2",
+      "hex": "#c9d6de"
+    },
+    {
+      "vai_tro": "Cyan nhấn",
+      "hex": "#3fe0ec"
+    },
+    {
+      "vai_tro": "Cyan HUD",
+      "hex": "#2fd3e6"
+    }
+  ]
+}

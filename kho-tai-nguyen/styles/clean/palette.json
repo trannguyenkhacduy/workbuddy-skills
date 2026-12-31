@@ -1,0 +1,27 @@
+{
+  "id": "clean",
+  "ten": "Clean Minimal Academic",
+  "mo_ta": "Trắng/xám nhạt, 1 màu nhấn, nhiều khoảng trắng, biểu đồ là chính.",
+  "mau": [
+    {
+      "vai_tro": "Nền",
+      "hex": "#f7f7f7"
+    },
+    {
+      "vai_tro": "Chữ",
+      "hex": "#332d35"
+    },
+    {
+      "vai_tro": "Nhấn (indigo)",
+      "hex": "#222069"
+    },
+    {
+      "vai_tro": "Phụ (xám xanh)",
+      "hex": "#9095ad"
+    },
+    {
+      "vai_tro": "Nhấn 2 (đất)",
+      "hex": "#c38044"
+    }
+  ]
+}

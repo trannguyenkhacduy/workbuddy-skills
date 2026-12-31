@@ -4,3 +4,7 @@
 Thumbs.db
 __pycache__/
 *.pyc
+
+# slidep cache
+.slidep/
+.cache/

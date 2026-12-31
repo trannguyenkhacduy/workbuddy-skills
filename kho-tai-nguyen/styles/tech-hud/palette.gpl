@@ -1,0 +1,23 @@
+GIMP Palette
+Name: tech-hud — Đêm xanh công nghệ (HUD)
+Columns: 6
+#
+  6  13  25	Nền đen navy
+ 10  28  48	Nền navy 2
+ 13  35  59	Nền navy 3
+ 13  88 115	Quầng teal
+ 22 113 134	Quầng teal 2
+ 28 115 132	Quầng teal 3
+  6  41 106	Cầu lõi
+ 10  74 148	Cầu giữa
+ 12 127 178	Cầu giữa 2
+ 34 198 224	Cầu viền
+157 246 255	Cầu sáng
+211 218 220	Vòng vỡ
+199 221 226	Bụi sáng
+255 255 255	Trắng chữ
+242 251 253	Trắng chữ 2
+169 185 196	Xám xanh chữ phụ
+201 214 222	Xám xanh 2
+ 63 224 236	Cyan nhấn
+ 47 211 230	Cyan HUD

@@ -19,6 +19,8 @@ Hai nguyên tắc không nhân nhượng:
 
 Chi tiết palette hex, font, bán kính bo, đồ hoạ trang trí: `references/phong-cach-canva.md`.
 
+Tài nguyên dùng lại được ở phần mềm khác (palette `.gpl/.css/.json`, hình SVG/PNG, `.pptx` mẫu): `../kho-tai-nguyen/` — xem `../kho-tai-nguyen/README.md`.
+
 | Mã | Phong cách | Dùng khi | Nét nhận diện |
 |---|---|---|---|
 | `bento` | Bento / Shape Theory | Tổng quan nhiều mục, recap, project board | Ô chữ nhật bo góc không đều, mỗi ô một ý, xen ô đặc và ô trắng |

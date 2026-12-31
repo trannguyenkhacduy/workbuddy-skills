@@ -1,0 +1,27 @@
+{
+  "id": "bold-geo",
+  "ten": "Bold Geometric",
+  "mo_ta": "Chữ cực lớn, góc vuông, mảng màu đặc, tương phản cao.",
+  "mau": [
+    {
+      "vai_tro": "Nền (kem)",
+      "hex": "#f8f3e5"
+    },
+    {
+      "vai_tro": "Chữ chính (navy)",
+      "hex": "#122347"
+    },
+    {
+      "vai_tro": "Nhấn 1 (xanh thép)",
+      "hex": "#6e9cb3"
+    },
+    {
+      "vai_tro": "Nhấn 2 (xanh lime)",
+      "hex": "#71d34b"
+    },
+    {
+      "vai_tro": "Nhấn 3 (cam)",
+      "hex": "#f4a720"
+    }
+  ]
+}

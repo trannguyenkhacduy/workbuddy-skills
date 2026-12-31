@@ -1,0 +1,31 @@
+{
+  "id": "pastel",
+  "ten": "Pastel Handdrawn",
+  "mo_ta": "Nền off-white, 3 màu pastel, bo tròn lớn, khối mềm.",
+  "mau": [
+    {
+      "vai_tro": "Nền",
+      "hex": "#edeeec"
+    },
+    {
+      "vai_tro": "Chữ",
+      "hex": "#12110e"
+    },
+    {
+      "vai_tro": "Pastel 1 (lime)",
+      "hex": "#e4efb4"
+    },
+    {
+      "vai_tro": "Pastel 2 (lilac)",
+      "hex": "#dfb9e3"
+    },
+    {
+      "vai_tro": "Pastel 3 (butter)",
+      "hex": "#fed760"
+    },
+    {
+      "vai_tro": "Nhấn trầm (teal)",
+      "hex": "#569195"
+    }
+  ]
+}

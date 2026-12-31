@@ -1,0 +1,31 @@
+{
+  "id": "colorful",
+  "ten": "Colorful Illustrative",
+  "mo_ta": "Nền trắng, 4–5 màu tươi, bo tròn, badge/sticker.",
+  "mau": [
+    {
+      "vai_tro": "Nền",
+      "hex": "#f9fafb"
+    },
+    {
+      "vai_tro": "Chữ",
+      "hex": "#1e3a5c"
+    },
+    {
+      "vai_tro": "Nhấn 1 (xanh dương)",
+      "hex": "#1e5c92"
+    },
+    {
+      "vai_tro": "Nhấn 2 (vàng)",
+      "hex": "#f9ba58"
+    },
+    {
+      "vai_tro": "Nhấn 3 (xanh lá)",
+      "hex": "#96ac43"
+    },
+    {
+      "vai_tro": "Nhấn 4 (hồng)",
+      "hex": "#ea639a"
+    }
+  ]
+}

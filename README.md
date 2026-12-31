@@ -18,7 +18,7 @@ Mở phiên WorkBuddy mới để danh mục skill nạp lại.
 | Skill | Việc |
 |---|---|
 | `ai-tell-audit` | Soi video/lời thoại do AI khác làm: lỗi văn phong gì, vì sao người xem vừa vào đã biết là AI, sửa thế nào |
-| `video-script-nguoi` | Viết kịch bản video ngắn bằng lời thoại nghe như người nói, đã nhúng luật chống mùi AI |
+| `bien-kich-video-phan-tich` | Biên kịch video phân tích vấn đề: luận điểm trung tâm, lập luận nhiều tầng, dữ kiện kiểm chứng, đã nhúng luật chống mùi AI |
 | `human-prose-vn` | Văn tiếng Việt có mạch, ít dấu vết máy viết |
 | `anti-echo-content-intelligence` | Chặn hướng dẫn, lời tự bình, nội dung lặp lọt vào sản phẩm |
 | `ppt-mono-evidence` | PPT monochrom kèm slide bằng chứng trước/sau và bản HTML tương tác |
@@ -29,4 +29,4 @@ Mở phiên WorkBuddy mới để danh mục skill nạp lại.
 
 ## Nguồn luật chống mùi AI
 
-`ai-tell-audit/references/luat-vang-cho-video.md` — 15 luật dùng chung. `video-script-nguoi`, `human-prose-vn`, `anti-echo-content-intelligence`, `ppt-mono-evidence`, `tieuluan-doan-format` đều trỏ về file này; sửa một chỗ là tất cả cùng đổi.
+`ai-tell-audit/references/luat-vang-cho-video.md` — 15 luật dùng chung. `bien-kich-video-phan-tich`, `human-prose-vn`, `anti-echo-content-intelligence`, `ppt-mono-evidence`, `tieuluan-doan-format` đều trỏ về file này; sửa một chỗ là tất cả cùng đổi.

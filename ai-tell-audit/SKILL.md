@@ -78,7 +78,7 @@ Trả lời theo đúng thứ tự này, gọn:
 
 ### Bước 6 — Đưa luật sang skill khác (khi được nhờ)
 
-Bộ luật đã chuẩn hóa nằm ở `references/luat-vang-cho-video.md`. Skill `video-script-nguoi` đã nhúng sẵn; `human-prose-vn`, `anti-echo-content-intelligence`, `ppt-mono-evidence`, `tieuluan-doan-format` đều trỏ tới cùng file này — sửa luật một chỗ là tất cả cùng đổi.
+Bộ luật đã chuẩn hóa nằm ở `references/luat-vang-cho-video.md`. Skill `bien-kich-video-phan-tich` đã nhúng sẵn; `human-prose-vn`, `anti-echo-content-intelligence`, `ppt-mono-evidence`, `tieuluan-doan-format` đều trỏ tới cùng file này — sửa luật một chỗ là tất cả cùng đổi.
 
 ## Chống sai
 

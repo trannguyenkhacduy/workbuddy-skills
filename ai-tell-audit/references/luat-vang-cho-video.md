@@ -1,6 +1,6 @@
 # Luật vàng chống mùi AI — dùng chung cho video, báo cáo, thuyết trình
 
-Một nguồn duy nhất. `ai-tell-audit`, `video-script-nguoi`, `human-prose-vn`, `anti-echo-content-intelligence`, `ppt-mono-evidence`, `tieuluan-doan-format` đều trỏ về file này. Sửa luật ở đây là tất cả cùng đổi.
+Một nguồn duy nhất. `ai-tell-audit`, `bien-kich-video-phan-tich`, `human-prose-vn`, `anti-echo-content-intelligence`, `ppt-mono-evidence`, `tieuluan-doan-format` đều trỏ về file này. Sửa luật ở đây là tất cả cùng đổi.
 
 Luật viết cho **lời nói trước, chữ sau** — vì lỗi làm lộ AI nặng nhất là văn viết đem đi đọc.
 

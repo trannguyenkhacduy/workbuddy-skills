@@ -5,7 +5,7 @@ Bộ skill dùng chung giữa các máy và tài khoản WorkBuddy. Mỗi thư m
 ## Cài lên máy mới
 
 ```bash
-git clone https://github.com/<user>/workbuddy-skills.git
+git clone https://github.com/trannguyenkhacduy/workbuddy-skills.git
 cp -r workbuddy-skills/* ~/.workbuddy-ai/skills/
 ```
 

@@ -4,6 +4,9 @@ Anh trong ../styles/tech-hud/assets/:
   tech-hud-bg.png          - nen bia 1920x1080 (quang + mang luoi + qua cau + HUD duoi)
   tech-hud-content-bg.png  - nen trang noi dung 1920x1080 (mang luoi + quang + HUD duoi)
   tech-hud-orb.png         - qua cau tach nen 640x640
+  tech-hud-img-city.png    - anh the 'do thi so' 1920x1080 (the trang content)
+  tech-hud-img-device.png  - anh the 'thiet bi' 1920x1080 (the trang content)
+  tech-hud-img-community.png - anh the 'minh hoa chu de' 1600x1600 (the trang split)
 Khong ve lai bang khoi vector; chi dat anh + chu.
 Chay: python gen_tech_hud.py
 """
@@ -56,10 +59,23 @@ def topbar(brand='LARANA. INC.', nav=('Trang chủ', 'Giới thiệu', 'Liên h�
 def slide(blocks):
     return ("<Slide style={{ padding: 0, " + BG_STYLE + " }}>\n" + blocks + "</Slide>\n")
 
-def card(x, y, w, h, label, col1='#0e3f5a', col2='#12506e'):
-    return (f"  <Box style={{{{ position: 'absolute', left: {x}, top: {y}, width: {w}, height: {h}, borderRadius: 14, background: 'linear-gradient(135deg, {col1} 0%, {col2} 100%)', justifyContent: 'flex-end', padding: 18 }}}}>\n"
-            f"    <Text style={{{{ fontSize: 32, fontWeight: 700, color: '#bfe9f2', opacity: 0.9 }}}}>{label}</Text>\n"
-            "  </Box>\n")
+def card_uri(path, w, h, bg, centering=(0.5, 0.5), radius=14, scale=2):
+    """Cat anh theo dung khung the (ti le that), bo goc tron radius*scale, nen lap bang mau nen."""
+    from PIL import Image, ImageDraw, ImageOps
+    W, H = w * scale, h * scale
+    im = ImageOps.fit(Image.open(path).convert('RGB'), (W, H), Image.LANCZOS, centering=centering)
+    mask = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, W - 1, H - 1], radius=radius * scale, fill=255)
+    out = Image.new('RGB', (W, H), bg)
+    out.paste(im, (0, 0), mask)
+    buf = io.BytesIO()
+    out.save(buf, 'JPEG', quality=88, optimize=True, subsampling=0)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+# The anh noi dung (bo goc tron, lap nen mau cua vung the tren tech-hud-content-bg)
+CITY_URI = card_uri(os.path.join(ASSETS, 'tech-hud-img-city.png'), 524, 250, '#0a1223', (0.5, 0.55))
+DEVICE_URI = card_uri(os.path.join(ASSETS, 'tech-hud-img-device.png'), 524, 190, '#091120', (0.5, 0.55))
+COMMUNITY_URI = card_uri(os.path.join(ASSETS, 'tech-hud-img-community.png'), 470, 460, '#0c1225', (0.5, 0.45))
 
 if __name__ == '__main__':
     os.makedirs(SLIDE_OUT, exist_ok=True)
@@ -95,13 +111,13 @@ if __name__ == '__main__':
               "      <Text style={{ fontSize: 32, fontWeight: 400, color: '#a9b9c4', lineHeight: 1.32, marginTop: 8 }}>Không gian số mở ra cách kể chuyện mới.</Text>\n"
               "    </Box>\n"
               "  </Box>\n")
-    c2.append(card(700, 128, 524, 250, 'Ảnh: đô thị số'))
-    c2.append(card(700, 398, 524, 190, 'Ảnh: thiết bị'))
+    c2.append(img_block(CITY_URI, 700, 128, 524, 250))
+    c2.append(img_block(DEVICE_URI, 700, 398, 524, 190))
     open(os.path.join(SLIDE_OUT, 'tech-hud-content.slide'), 'w', encoding='utf-8').write(slide(''.join(c2)))
 
     # 3. CONTENT: nen noi dung + orb goc trai duoi + anh trai + chu phai
     c3 = [img_block(CBG_URI), img_block(ORB_URI, 30, 300, 380, 380), topbar()]
-    c3.append(card(56, 128, 470, 460, 'Ảnh: minh hoạ chủ đề'))
+    c3.append(img_block(COMMUNITY_URI, 56, 128, 470, 460))
     c3.append("  <Box style={{ position: 'absolute', left: 570, top: 136, width: 654 }}>\n"
               "    <Text style={{ fontSize: 56, fontWeight: 900, letterSpacing: 2, color: '#f2fbfd', lineHeight: 1.08 }}>CÔNG NGHỆ<br />VÌ CỘNG ĐỒNG</Text>\n"
               "    <Text style={{ fontSize: 32, fontWeight: 800, letterSpacing: 1, color: '#3fe0ec', marginTop: 24 }}>MỞ RỘNG CƠ HỘI HỌC</Text>\n"

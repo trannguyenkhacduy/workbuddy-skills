@@ -77,9 +77,12 @@ Trang nội dung giữ nguyên lớp 1, 2, 5, 7 và chỉ đổi phần giữa: 
 | `tech-hud-bg.png` (1920×1080) | Nền bìa: quầng + mạng lưới + quả cầu + vòng vỡ + bụi sáng + thanh HUD dưới |
 | `tech-hud-content-bg.png` (1920×1080) | Nền trang nội dung: navy + mạng lưới mờ + quầng teal góc phải trên + HUD dưới |
 | `tech-hud-orb.png` (640×640, nền trong suốt) | Quả cầu đặt ở góc/giữa trang nội dung |
+| `tech-hud-img-city.png` (1920×1080) | Ảnh thẻ "đô thị số" — thành phố thông minh về đêm, tông navy/cyan |
+| `tech-hud-img-device.png` (1920×1080) | Ảnh thẻ "thiết bị" — tablet + đồng hồ thông minh, giao diện HUD cyan |
+| `tech-hud-img-community.png` (1600×1600) | Ảnh thẻ "minh hoạ chủ đề" — học sinh với tablet và hình chiếu số |
 | `tech-hud-hud.svg` / `.png` | Thanh HUD tách riêng (nét thẳng) khi cần ghép vào tệp khác |
 
-Nguồn ảnh: ảnh gốc của template nằm sau trang Canva chặn tải nên không trích xuất được; cả ba ảnh được **sinh bằng mô hình tạo ảnh** (image-to-image) từ ảnh tham chiếu của template (cắt từ ảnh xem trước), sau đó cắt/làm mờ viền bằng PIL. Muốn đổi màu quầng/chủ thể thì sinh ảnh mới.
+Nguồn ảnh: ảnh gốc của template nằm sau trang Canva chặn tải nên không trích xuất được; các ảnh nền/quả cầu được **sinh bằng mô hình tạo ảnh** (image-to-image) từ ảnh tham chiếu của template (cắt từ ảnh xem trước), sau đó cắt/làm mờ viền bằng PIL. Ba ảnh thẻ nội dung sinh bằng mô hình tạo ảnh theo mô tả (cùng bảng màu navy–teal–cyan, không có chữ), rồi `gen_tech_hud.py` cắt đúng khung thẻ (524×250, 524×190, 470×460), bo góc 14 px, lấp nền bằng màu nền tại vị trí thẻ. Muốn đổi màu quầng/chủ thể thì sinh ảnh mới.
 
 Trong `.slide`, ảnh nhúng data URI (`<Image src='data:image/…' />`) để tệp mẫu tự chứa:
 
@@ -107,5 +110,5 @@ Giới hạn: template gốc dùng font display kỹ thuật (nét vuông, cắt
 - **Giữ 3 thứ**: nền gần đen + 1 điểm sáng duy nhất, khung trên–dưới (topbar + HUD), tương phản trắng/cyan trên tối. Đổi quá 2 là mất chất.
 - **Không đổi sang nền sáng** và không tăng số vật phát sáng.
 - **Ảnh thật**: chọn ảnh tông lạnh, nền tối hoặc đã cắt nền; bo góc 14px; tránh ảnh sáng trắng vì sẽ phá "đêm".
-- **Không vẽ lại hình bằng khối vector**: dùng `tech-hud-bg.png`, `tech-hud-content-bg.png`, `tech-hud-orb.png`; cần màu khác thì sinh ảnh mới.
+- **Không vẽ lại hình bằng khối vector**: dùng `tech-hud-bg.png`, `tech-hud-content-bg.png`, `tech-hud-orb.png` và 3 ảnh thẻ `tech-hud-img-*.png`; cần màu khác thì sinh ảnh mới.
 - **Giữ tỷ lệ**: quả cầu bìa ~28% bề ngang; tiêu đề rộng 70–80% trang; HUD cách đáy ~8%; topbar cách đỉnh ~5%.

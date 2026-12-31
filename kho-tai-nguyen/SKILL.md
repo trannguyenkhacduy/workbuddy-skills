@@ -16,7 +16,7 @@ Mọi thứ rút ra từ các thiết kế Canva đã phân tích, gom thành t�
 | Màu cho Canva / Office (dán tay) | `styles/<mã>/palette.txt` | Mỗi dòng 1 hex, kèm tên vai trò ở `palette.json` |
 | Biến CSS cho web | `styles/<mã>/palette.css` | `:root { --nen: #...; }` |
 | Figma variables / code | `styles/<mã>/palette.json` | `[{ "vai_tro", "hex" }]` |
-| Hình nền raster (PNG) | `styles/<mã>/assets/*.png` | Ảnh sinh bằng mô hình tạo ảnh từ ảnh thiết kế gốc: `dem-dong-a-art.png` (1920×1080), `tech-hud-bg.png`, `tech-hud-content-bg.png` (1920×1080), `tech-hud-orb.png` (640×640, tách nền) |
+| Hình nền raster (PNG) | `styles/<mã>/assets/*.png` | Ảnh sinh bằng mô hình tạo ảnh từ ảnh thiết kế gốc: `dem-dong-a-art.png` (1920×1080), `tech-hud-bg.png`, `tech-hud-content-bg.png` (1920×1080), `tech-hud-orb.png` (640×640, tách nền), 3 ảnh thẻ `tech-hud-img-city.png`, `tech-hud-img-device.png` (1920×1080), `tech-hud-img-community.png` (1600×1600) |
 | Nét vector phụ | `styles/tech-hud/assets/tech-hud-hud.svg` | Thanh HUD nét thẳng khi cần ghép vào tệp khác |
 | Slide mẫu mở ngay | `templates/*.pptx` | `dem-dong-a.pptx` (2 trang), `tech-hud.pptx` (4 trang), `bo-cuc-12.pptx` (12 bố cục) |
 | Slide mẫu cho slidep | `../canva-presentation/references/mau-slide/*.slide` | `slidep page append <file>.pptx --dsl-file <path>` |
@@ -37,7 +37,7 @@ Chỉ 2 style có hình: `dem-dong-a` (nền đêm Đông Á) và `tech-hud` (n�
 ```bash
 cd scripts
 python gen_dem_dong_a.py     # 2 .slide (đọc sẵn dem-dong-a-art.png)
-python gen_tech_hud.py       # 4 .slide (đọc sẵn tech-hud-bg.png, tech-hud-content-bg.png, tech-hud-orb.png)
+python gen_tech_hud.py       # 4 .slide (đọc sẵn tech-hud-bg.png, tech-hud-content-bg.png, tech-hud-orb.png, tech-hud-img-city/device/community.png)
 python build_kho.py          # palette.* + README từng style + index.json
 python make_previews.py      # preview.png (cần PIL + Arial Windows)
 python build_templates.py    # 3 tệp pptx (cần slidep; tự chạy check_pptx.py)

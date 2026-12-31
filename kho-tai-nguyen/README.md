@@ -17,7 +17,7 @@ Cập nhật lần cuối: 2026-12-31 · Danh mục máy đọc: [`index.json`](
 | `clean` | Clean Minimal Academic | Seminar, báo cáo số liệu | 5 màu | — |
 | `colorful` | Colorful Illustrative | Tiểu học, workshop | 6 màu | — |
 | `dem-dong-a` | Minh hoạ đêm Đông Á | Bìa lễ hội, văn hoá, lịch sử | 22 màu | PNG 1920×1080 + 2 trang pptx |
-| `tech-hud` | Đêm xanh công nghệ (HUD) | Công nghệ, AI, khởi nghiệp | 19 màu | PNG (nền bìa, nền nội dung 1920×1080, quả cầu tách nền) + HUD + 4 trang pptx |
+| `tech-hud` | Đêm xanh công nghệ (HUD) | Công nghệ, AI, khởi nghiệp | 19 màu | PNG (nền bìa, nền nội dung 1920×1080, quả cầu tách nền, 3 ảnh thẻ nội dung) + HUD + 4 trang pptx |
 
 Phân tích chi tiết (bố cục, lý do đẹp, bảng "ô cần thay"): `../canva-presentation/references/phong-cach-canva.md` cho 8 style đầu, `phong-cach-dem-dong-a.md` và `phong-cach-tech-hud.md` cho hai style có hình.
 
@@ -68,7 +68,7 @@ kho-tai-nguyen/
 ```bash
 cd scripts
 python gen_dem_dong_a.py     # -> 2 .slide (đọc sẵn dem-dong-a-art.png)
-python gen_tech_hud.py       # -> 4 .slide (đọc sẵn tech-hud-bg.png, tech-hud-content-bg.png, tech-hud-orb.png)
+python gen_tech_hud.py       # -> 4 .slide (đọc sẵn tech-hud-bg.png, tech-hud-content-bg.png, tech-hud-orb.png, tech-hud-img-city/device/community.png)
 python build_kho.py          # -> palette.* + README.md cho 10 style + index.json
 python make_previews.py      # -> styles/*/preview.png (cần PIL + Arial Windows)
 ```

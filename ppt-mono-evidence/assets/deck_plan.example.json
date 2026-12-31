@@ -1,0 +1,110 @@
+{
+  "title": "Sửa trải nghiệm thanh toán trên màn hình hẹp",
+  "author": "Nhóm 3",
+  "date": "Báo cáo minh họa cấu trúc deck",
+  "target_label": "Chỗ A",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "THUYẾT TRÌNH NHÓM",
+      "title": "Sửa lỗi nút xác nhận bị che tại chỗ A",
+      "subtitle": "Trình bày bằng chứng trước – sau, kiểm chứng đúng sai và kết quả đo lường",
+      "meta": "Dữ liệu minh họa cấu trúc — thay bằng dữ kiện dự án thật"
+    },
+    {
+      "type": "bullets",
+      "title": "Bốn nội dung trình bày chính",
+      "kicker": "MỤC LỤC",
+      "bullets": [
+        "Vấn đề người dùng gặp tại chỗ A",
+        "Cách nhóm xác định nguyên nhân",
+        "Bằng chứng ảnh chụp trước và sau sửa",
+        "Kết quả thử nghiệm sau khi hoàn thiện"
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Nguyên nhân gây lỗi tại vùng hiển thị chỗ A",
+      "kicker": "VẤN ĐỀ VÀ GIẢI PHÁP",
+      "bullets": [
+        "Bố cục nút cố định chiều cao màn hình lớn",
+        "Thanh cuộn bị lớp phủ dưới chặn thao tác",
+        "Nhóm đổi sang bố cục co giãn theo khung nhìn",
+        "Gắn điều kiện ưu tiên cho vùng bấm chính"
+      ]
+    },
+    {
+      "type": "evidence",
+      "mode": "reveal",
+      "target_label": "Chỗ A",
+      "title": "Nút xác nhận từng bị che trên màn hình hẹp",
+      "claim": "Sau khi điều chỉnh bố cục tại chỗ A, người dùng bấm được nút ngay mà không phải cuộn thêm.",
+      "before": {
+        "text": "[Vị trí ảnh chụp TRƯỚC: before_raw.png]\nMô phỏng trạng thái cũ:\n┌──────────────────────┐\n│ Thông tin đơn hàng   │\n│ ...                  │\n│ ▓▓ bị thanh phủ che ▓▓│ ← Chỗ A\n└──────────────────────┘\n(Vùng này thay bằng trường image: assets/fix1_before.png)",
+        "caption": "Ảnh chụp trước khi sửa — nút A nằm dưới lớp phủ cuộn."
+      },
+      "after": {
+        "text": "[Vị trí ảnh chụp SAU: after_raw.png]\nMô phỏng trạng thái mới:\n┌──────────────────────┐\n│ Thông tin đơn hàng   │\n│ ...                  │\n│ [  XÁC NHẬN ĐƠN  ]   │ ← Chỗ A\n└──────────────────────┘\n(Vùng này thay bằng trường image: assets/fix1_after.png)",
+        "caption": "Ảnh chụp sau khi sửa — nút A hiển thị trọn vẹn trong khung nhìn."
+      },
+      "result": {
+        "headline": "Số liệu minh họa — thay bằng số đo thật của nhóm",
+        "summary": "Thao tác xác nhận hoàn tất ngay trong màn hình đầu tiên trên cả nhóm máy hẹp 360px.",
+        "metrics": [
+          {"label": "Tỷ lệ bấm thành công", "before": "62%", "after": "98%", "note": "Số liệu minh họa"},
+          {"label": "Số lần phải cuộn thêm", "before": "1–2 lần", "after": "0 lần"}
+        ]
+      },
+      "simulator": {
+        "title": "Mô phỏng trực tiếp: thay đổi điều kiện để xem kết quả tại chỗ A",
+        "controls": [
+          {"id": "fix", "label": "Trạng thái bản vá", "type": "toggle", "options": [{"value": "off", "label": "Chưa sửa chỗ A"}, {"value": "on", "label": "Đã sửa chỗ A"}]},
+          {"id": "screen", "label": "Chiều rộng màn hình", "type": "select", "options": [{"value": "narrow", "label": "Hẹp 360px"}, {"value": "wide", "label": "Rộng 768px"}]}
+        ],
+        "rules": [
+          {"when": {"fix": "off", "screen": "narrow"}, "state": "Lỗi tái diễn đúng như ảnh Trước", "outcome": "Lớp phủ thanh cuộn vẫn đè lên chỗ A; người dùng không nhìn thấy hết nút xác nhận.", "correct": false, "metric": "Thất bại cao (minh họa)"},
+          {"when": {"fix": "off", "screen": "wide"}, "state": "Màn hình rộng che giấu lỗi", "outcome": "Ở màn hình rộng, khoảng trống dư nhiều nên nút tình cờ lọt xuống vùng nhìn thấy — nhưng lỗi bố cục chưa được sửa gốc.", "correct": false, "metric": "Còn tiềm ẩn lỗi"}
+        ],
+        "default": {"state": "Hiển thị ổn định sau khi sửa gốc", "outcome": "Bố cục co giãn tự điều chỉnh theo khung nhìn nên chỗ A luôn nằm trong vùng thao tác được, kể cả màn hình hẹp.", "correct": true, "metric": "Ổn định cả hai khung màn hình"}
+      }
+    },
+    {
+      "type": "right_wrong",
+      "title": "Cách nào xử lý đúng vấn đề tại chỗ A?",
+      "context": "Giả sử nhóm chỉ có thời gian thử một phương án trước khi nghiệm thu với khách hàng. Hãy bấm thử từng phương án để thấy kết quả thực tế của cả cách sai lẫn cách đúng.",
+      "options": [
+        {
+          "label": "Chỉ tăng kích thước font chữ toàn trang để nút nổi bật hơn",
+          "correct": false,
+          "outcome_title": "Lỗi vẫn tái diễn trên máy hẹp (cách làm sai)",
+          "outcome": "Chữ to lên làm nội dung đẩy xuống sâu hơn; chỗ A lại bị đẩy khuất khỏi vùng nhìn thấy trên màn hình 360px. Ngưởi dùng càng phải cuộn nhiều.",
+          "metrics": [{"label": "Kết quả kiểm tra", "value": "Vẫn che nút A"}, {"label": "Nguyên nhân gốc", "value": "Chưa xử lý"}]
+        },
+        {
+          "label": "Chỉ đổi màu nút sang màu nổi bật để thu hút ánh nhìn",
+          "correct": false,
+          "outcome_title": "Nhìn thấy màu nhưng vẫn bấm trượt (cách làm sai)",
+          "outcome": "Phần nút bị che vẫn nằm dưới lớp phủ chặn chuột/chạm, nên thao tác bấm vẫn đi vào lớp phủ thay vì vào nút.",
+          "metrics": [{"label": "Kết quả kiểm tra", "value": "Bấm không ăn"}]
+        },
+        {
+          "label": "Đổi bố cục sang co giãn và đưa nút A vào vùng ưu tiên hiển thị",
+          "correct": true,
+          "outcome_title": "Xử lý đúng căn nguyên bố cục (cách làm đúng)",
+          "outcome": "Nút A luôn nằm trong vùng khung nhìn và lớp phủ không còn chặn sự kiện chạm lên nút. Kết quả kiểm tra lặp lại được trên cả hai nhóm màn hình.",
+          "metrics": [{"label": "Hiển thị nút A", "value": "Đủ 100% diện tích"}, {"label": "Vùng bấm nhận chạm", "value": "Đúng nút A"}]
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Kết quả chung sau khi hoàn thiện",
+      "kicker": "KẾT LUẬN",
+      "bullets": [
+        "Chỗ A hiển thị đầy đủ trên mọi khổ màn hình thử",
+        "Không phát sinh lỗi mới ở các màn hình liền kề",
+        "Cần bổ sung số đo thật từ lần kiểm thử ngoài thực địa"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.disable_to_model_invocation_migration.json
+.model_invocation_to_override_migration.json
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

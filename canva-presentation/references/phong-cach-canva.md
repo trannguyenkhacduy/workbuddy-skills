@@ -168,6 +168,24 @@ Không dùng `Microsoft YaHei`, `方正...`, `腾讯体...` cho chữ Việt (d�
 - **Tránh:** trang nội dung; nền sáng; quá 3 vật bay.
 - Phân tích đầy đủ + 2 tệp `.slide` dựng lại được (đã chạy thử): `phong-cach-dem-dong-a.md`, `mau-slide/dem-dong-a-*.slide`.
 
+---
+
+## 10. `tech-hud` — Đêm xanh công nghệ (quầng sáng – quả cầu – HUD)
+
+| Vai trò | Hex |
+|---|---|
+| Nền đen navy | `#060d19`, `#0a1c30`, `#0d233b` |
+| Quầng teal | `#0d5873`, `#167186` |
+| Quả cầu (lõi → viền) | `#06296a` → `#0a4a94` → `#0c7fb2` → `#22c6e0` → `#9df6ff` |
+| Vòng vỡ / bụi sáng | `#d3dadc`, `#c7dde2` |
+| Chữ chính / chữ phụ | `#ffffff` / `#a9b9c4`, `#c9d6de` |
+| Nhấn cyan (CTA, HUD, tiểu mục) | `#3fe0ec`, `#2fd3e6` |
+
+- **Đặc trưng:** nền gần đen + **một** vật phát sáng giữa trang; tiêu đề in hoa khổng lồ (132) đè lên chủ thể; topbar (brand + menu + hamburger) và HUD dưới (đường kẻ + vạch cheo đối xứng) giữ trên mọi trang; nội dung chia chữ | ảnh thẻ bo góc 14.
+- **Dùng khi:** công nghệ, AI, khoa học, khởi nghiệp, báo cáo số liệu hiện đại.
+- **Tránh:** nền sáng; 2 vật phát sáng cùng trang; tô nền khối lớn bằng cyan; chữ nhỏ hơn 32.
+- Phân tích đầy đủ + 4 tệp `.slide` dựng lại được (đã chạy thử): `phong-cach-tech-hud.md`, `mau-slide/tech-hud-*.slide`.
+
 ## Quy tắc màu chung
 
 - **60–30–10:** 60% nền, 30% màu nhấn/khối, 10% màu nhấn mạnh nhất.

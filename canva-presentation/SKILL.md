@@ -1,6 +1,6 @@
 ---
 name: canva-presentation
-description: Thiết kế thuyết trình theo phong cách Canva Education (bento, bold geometric, pastel handdrawn, notebook, retro, editorial, clean academic, colorful illustrative) rồi tự động xuất ra .pptx bằng pipeline slidep. Bố cục, palette hex và thứ tự slide học từ các style được dùng nhiều nhất trong kho template Canva Education; mọi chữ ≥ 24 pt, font tiếng Việt an toàn, có script kiểm tra sau khi xuất. Dùng khi người dùng nhờ "làm slide kiểu Canva", "thuyết trình giống Canva", "slide đẹp như Canva", "thiết kế presentation Canva", "slide học tập", "slide bảo vệ", "xuất pptx kiểu Canva".
+description: Thiết kế thuyết trình theo phong cách Canva Education (bento, bold geometric, pastel handdrawn, notebook, retro, editorial, clean academic, colorful illustrative, minh hoạ đêm Đông Á, tech HUD) rồi tự động xuất ra .pptx bằng pipeline slidep. Bố cục, palette hex và thứ tự slide học từ các style được dùng nhiều nhất trong kho template Canva Education; mọi chữ ≥ 24 pt, font tiếng Việt an toàn, có script kiểm tra sau khi xuất. Dùng khi người dùng nhờ "làm slide kiểu Canva", "thuyết trình giống Canva", "slide đẹp như Canva", "thiết kế presentation Canva", "slide học tập", "slide bảo vệ", "xuất pptx kiểu Canva".
 agent_created: true
 ---
 
@@ -30,6 +30,7 @@ Chi tiết palette hex, font, bán kính bo, đồ hoạ trang trí: `references
 | `clean` | Clean Minimal Academic | Báo cáo môn học, seminar, số liệu | Trắng/xám nhạt, 1 màu nhấn, nhiều khoảng trắng, không trang trí thừa |
 | `colorful` | Colorful Illustrative | Tiểu học, workshop, nội dung cộng đồng | Nền trắng, 4–5 màu tươi, bo tròn, badge/sticker |
 | `dem-dong-a` | Minh hoạ đêm Đông Á | Bìa lễ hội, văn hoá, lịch sử, chủ đề phương Đông | Nền trời đêm teal, chủ thể công trình giữa trang, tiền cảnh sóng/mây phủ chân, 1 điểm sáng đối trọng, vật bay chéo, nét cong + vân mảnh — xem `references/phong-cach-dem-dong-a.md` |
+| `tech-hud` | Đêm xanh công nghệ (HUD) | Chủ đề công nghệ, AI, khoa học, khởi nghiệp, báo cáo số liệu hiện đại | Nền navy gần đen, 1 quả cầu/đối tượng phát sáng giữa trang, tiêu đề in hoa khổng lồ đè lên, thanh trên + HUD dưới đối xứng, nhấn cyan — xem `references/phong-cach-tech-hud.md` |
 
 Chọn theo **người nghe và bối cảnh**, không theo sở thích: lớp nhỏ → `pastel`/`colorful`; bảo vệ/luận văn → `editorial`/`clean`; báo cáo nhóm có luận điểm → `bold-geo`; tổng hợp nhiều mục → `bento`.
 

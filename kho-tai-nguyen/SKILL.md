@@ -16,13 +16,13 @@ Mọi thứ rút ra từ các thiết kế Canva đã phân tích, gom thành t�
 | Màu cho Canva / Office (dán tay) | `styles/<mã>/palette.txt` | Mỗi dòng 1 hex, kèm tên vai trò ở `palette.json` |
 | Biến CSS cho web | `styles/<mã>/palette.css` | `:root { --nen: #...; }` |
 | Figma variables / code | `styles/<mã>/palette.json` | `[{ "vai_tro", "hex" }]` |
-| Hình nền vector | `styles/<mã>/assets/*.svg` | Kéo vào Figma/Illustrator/Canva; nền trong suốt nếu có |
-| Hình nền 1280×720 | `styles/<mã>/assets/*.png` | Chèn thẳng vào PowerPoint/Word |
+| Hình nền vector | `styles/<mã>/assets/*.svg` | Kéo vào Figma/Illustrator/Canva; nền trong suốt nếu có (dem-dong-a, HUD) |
+| Hình nền raster | `styles/<mã>/assets/*.png` | `tech-hud-bg.png` 1920×1080, `tech-hud-orb.png` 640×640 tách nền; chèn thẳng vào PowerPoint/Word |
 | Slide mẫu mở ngay | `templates/*.pptx` | `dem-dong-a.pptx` (2 trang), `tech-hud.pptx` (4 trang), `bo-cuc-12.pptx` (12 bố cục) |
 | Slide mẫu cho slidep | `../canva-presentation/references/mau-slide/*.slide` | `slidep page append <file>.pptx --dsl-file <path>` |
 | Ảnh xem trước bố cục | `styles/<mã>/preview.png` | Ảnh mô phỏng có chữ, không phải ảnh chụp slide |
 
-Chỉ 2 style có hình: `dem-dong-a` (nền đêm Đông Á) và `tech-hud` (nền + quả cầu + HUD tách rời). 8 style còn lại có palette + bố cục trong `../canva-presentation/references/phong-cach-canva.md` và 12 mẫu bố cục trong `templates/bo-cuc-12.pptx`.
+Chỉ 2 style có hình: `dem-dong-a` (nền đêm Đông Á, vector) và `tech-hud` (nền + quả cầu tách nền + HUD). Quả cầu tech-hud là **ảnh raster** (sinh bằng mô hình tạo ảnh từ ảnh tham chiếu template) — không vẽ lại bằng khối vector. 8 style còn lại có palette + bố cục trong `../canva-presentation/references/phong-cach-canva.md` và 12 mẫu bố cục trong `templates/bo-cuc-12.pptx`.
 
 ## Quy trình khi người dùng nhờ dùng lại tài nguyên
 
@@ -37,7 +37,7 @@ Chỉ 2 style có hình: `dem-dong-a` (nền đêm Đông Á) và `tech-hud` (n�
 ```bash
 cd scripts
 python gen_dem_dong_a.py     # SVG/PNG nền đêm Đông Á + 2 .slide
-python gen_tech_hud.py       # SVG/PNG tech-hud (nền, quả cầu, HUD) + 4 .slide
+python gen_tech_hud.py       # HUD svg/png + 4 .slide (đọc sẵn tech-hud-bg.png / tech-hud-orb.png)
 python build_kho.py          # palette.* + README từng style + index.json
 python make_previews.py      # preview.png (cần PIL + Arial Windows)
 python build_templates.py    # 3 tệp pptx (cần slidep; tự chạy check_pptx.py)

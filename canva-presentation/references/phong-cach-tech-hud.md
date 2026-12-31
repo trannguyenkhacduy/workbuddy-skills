@@ -8,7 +8,7 @@ Phân tích template Canva thật: **"Black Blue Futuristic Technology Presentat
 |---|---|---|---|
 | 1. Nền | Navy gần đen `#060d19` → `#0a1c30`, có quầng radial teal `#0d5873` loé sau chủ thể | Toàn khung | Nền tối tuyệt đối để mọi thứ khác phát sáng |
 | 2. Mạng lưới | Điểm nối + đường mảnh xanh `#1f5570`, mờ ~0.35 | Rải khắp nền, thưa | Chi tiết "hệ thống", không bao giờ tranh chữ |
-| 3. Chủ thể phát sáng | Quả cầu (orb) xanh dương → cyan, viền sáng, **vòng vỡ** trắng xám `#d3dadc`, bụi sáng | Bìa: giữa trang, ~28% bề ngang; trang nội dung: thu nhỏ ở góc | **Điểm sáng duy nhất** — mắt vào đây trước |
+| 3. Chủ thể phát sáng | Quả cầu (orb) xanh dương → cyan, viền sáng, **vòng vỡ** trắng xám `#d3dadc`, bụi sáng — **ảnh raster** (PNG), không vẽ lại bằng khối vector | Bìa: giữa trang, ~28% bề ngang; trang nội dung: thu nhỏ ở góc | **Điểm sáng duy nhất** — mắt vào đây trước |
 | 4. Tiêu đề khổng lồ | 1 từ in hoa, giãn chữ, trắng `#ffffff`, đè lên chủ thể | Bìa: giữa dọc, rộng ~70% trang | Thông điệp chính, đóng vai trò hình ảnh |
 | 5. Thanh trên | Brand trái (cyan nhạt) + menu phải (mục đầu bọc `‹ ›` màu cyan) + hamburger 3 vạch | Cách mép trên ~5% | Đóng khung kiểu giao diện phần mềm |
 | 6. Khối chữ phụ | Phụ đề 2 dòng xám xanh trái; CTA chữ cyan + nút tròn play phải | 2 góc dưới, ngang tầm nhau | Cân bằng hai bên, chỉ dẫn hành động |
@@ -68,28 +68,41 @@ Trang nội dung giữ nguyên lớp 1, 2, 5, 7 và chỉ đổi phần giữa: 
 - Không đặt thân bài lên quả cầu; không dùng 2 vật phát sáng trên cùng một trang.
 - **Bắt buộc** `fontFamily: 'Arial', eaFontFamily: 'Arial'` trên `<Slide style>` (chữ Việt hai dấu — xem `quy-tac-ky-thuat.md` mục 3).
 
-## 6. Bản dựng lại bằng slidep (đã chạy thử: `page append` 4/4, lint 0 diagnostics, `check_pptx.py` ĐẠT — 24–99 pt, chỉ Arial)
+## 6. Bản dựng lại bằng slidep (đã chạy thử: `page append` 4/4, `check_pptx.py` ĐẠT — 24–99 pt, chỉ Arial)
+
+**Quả cầu là ảnh raster thật, không phải hình vẽ bằng khối.** Bản đầu dựng quả cầu bằng `<circle>` + ellipse chồng nhau và bị nhìn ra ngay là "khối ghép"; bản hiện tại dùng ảnh PNG:
+
+- `../kho-tai-nguyen/styles/tech-hud/assets/tech-hud-bg.png` — ảnh nền bìa 1920×1080 (quầng sáng + mạng lưới + quả cầu + vòng vỡ + bụi sáng).
+- `../kho-tai-nguyen/styles/tech-hud/assets/tech-hud-orb.png` — quả cầu tách riêng 640×640, nền trong suốt (viền alpha mờ), dùng cho trang nội dung.
+- `../kho-tai-nguyen/styles/tech-hud/assets/tech-hud-hud.svg` / `.png` — thanh HUD dưới (vector, nét thẳng — giữ được).
+
+Nguồn ảnh: ảnh gốc của template nằm sau trang Canva chặn tải (Cloudflare) nên không trích xuất được; ảnh được **sinh bằng mô hình tạo ảnh** từ ảnh tham chiếu của template (cắt từ ảnh xem trước), rồi cắt tròn + làm mờ viền bằng PIL. Vì là ảnh raster, muốn đổi màu quầng/chủ thể thì sinh lại ảnh chứ đừng đổi hex trong code.
+
+Trong `.slide`, ảnh được nhúng thẳng bằng data URI (`<Image src='data:image/...' />`) để tệp mẫu tự chứa, không phụ thuộc đường dẫn:
+
+```jsx
+<Image src='data:image/jpeg;base64,…' style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 720 }} />
+```
 
 Bốn tệp dùng ngay trong `references/mau-slide/`:
 
 | Tệp | Nội dung |
 |---|---|
-| `tech-hud-cover.slide` | Bìa: quả cầu giữa + tiêu đề 132 + phụ đề + CTA |
-| `tech-hud-content.slide` | Nội dung: tiêu đề + 2 cột chữ trái, 2 thẻ ảnh phải |
-| `tech-hud-split.slide` | Nội dung: ảnh trái, tiêu đề + tiểu mục + đoạn phải |
-| `tech-hud-section.slide` | Chuyển mục: tiêu đề 96 giữa trang |
+| `tech-hud-cover.slide` | Bìa: ảnh nền raster + topbar + tiêu đề 132 + phụ đề + CTA + HUD |
+| `tech-hud-content.slide` | Nội dung: tiêu đề + 2 cột chữ trái, 2 thẻ ảnh phải, quả cầu PNG góc phải trên |
+| `tech-hud-split.slide` | Nội dung: ảnh trái, tiêu đề + tiểu mục + đoạn phải, quả cầu PNG góc trái dưới |
+| `tech-hud-section.slide` | Chuyển mục: quả cầu PNG giữa trang, tiêu đề 96, dòng phụ 32 |
 
 ```bash
 slidep page append "<file>.pptx" --dsl-file "<skill>/references/mau-slide/tech-hud-cover.slide"
 ```
 
-Mẹo dựng hình (đã kiểm): nền + quầng + quả cầu + mạng lưới + HUD vẽ trong **một `<svg>` nhúng** — slidep nhúng SVG nguyên bản nên dùng được `radialGradient`, `clipPath`, `stopOpacity`; còn nền trang vẫn có thể dùng `radial-gradient(...)` trong `background`. Chữ là `<Text>` rời để dễ sửa.
-
-Giới hạn: template gốc dùng font display kỹ thuật (nét vuông, cắt góc); slidep chỉ có Arial / Times New Roman nên bản dựng thay bằng **Arial 900 + `letterSpacing` 8–10** — vẫn ra chất "tech" nhờ quầng sáng và HUD, nhưng chữ không vuông như gốc. Muốn đúng font gốc: dùng ảnh/đồ hoạ chữ của template làm `<Image>`.
+Giới hạn: template gốc dùng font display kỹ thuật (nét vuông, cắt góc); slidep chỉ có Arial / Times New Roman nên bản dựng thay bằng **Arial 900 + `letterSpacing` 8–10**.
 
 ## 7. Lưu ý khi dùng lại
 
 - **Giữ 3 thứ**: nền gần đen + 1 điểm sáng duy nhất, khung trên–dưới (topbar + HUD), tương phản trắng/cyan trên tối. Đổi quá 2 là mất chất.
 - **Không đổi sang nền sáng** và không tăng số vật phát sáng.
 - **Ảnh thật**: chọn ảnh tông lạnh, nền tối hoặc đã cắt nền; bo góc 14px; tránh ảnh sáng trắng vì sẽ phá "đêm".
+- **Không vẽ lại quả cầu bằng khối vector**: dùng `tech-hud-orb.png` / `tech-hud-bg.png` trong kho; cần màu khác thì sinh ảnh mới.
 - **Giữ tỷ lệ**: quả cầu bìa ~28% bề ngang; tiêu đề rộng 70–80% trang; HUD cách đáy ~8%; topbar cách đỉnh ~5%.

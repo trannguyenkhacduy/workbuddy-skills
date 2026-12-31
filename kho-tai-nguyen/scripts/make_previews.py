@@ -59,6 +59,8 @@ def preview_dem_dong_a():
 def preview_tech_hud():
     p = os.path.join(KHO, 'styles', 'tech-hud')
     im = Image.open(os.path.join(p, 'assets', 'tech-hud-bg.png')).convert('RGB')
+    if im.size != (1280, 720):
+        im = im.resize((1280, 720), Image.LANCZOS)
     d = ImageDraw.Draw(im)
     text(d, 56, 34, 'LARANA. INC.', 32, True, '#bff3fb', 2)
     text(d, 1170, 34, 'Liên hệ', 32, False, '#c9d6de', 0, 'ra')

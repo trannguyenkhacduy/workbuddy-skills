@@ -110,11 +110,9 @@
       "palette": "styles/tech-hud/palette.json",
       "assets": [
         "styles/tech-hud/assets/tech-hud-bg.png",
-        "styles/tech-hud/assets/tech-hud-bg.svg",
         "styles/tech-hud/assets/tech-hud-hud.png",
         "styles/tech-hud/assets/tech-hud-hud.svg",
-        "styles/tech-hud/assets/tech-hud-orb.png",
-        "styles/tech-hud/assets/tech-hud-orb.svg"
+        "styles/tech-hud/assets/tech-hud-orb.png"
       ],
       "so_do": "styles/tech-hud/README.md"
     }

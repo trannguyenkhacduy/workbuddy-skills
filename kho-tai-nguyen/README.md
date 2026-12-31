@@ -17,7 +17,7 @@ Cập nhật lần cuối: 2026-12-31 · Danh mục máy đọc: [`index.json`](
 | `clean` | Clean Minimal Academic | Seminar, báo cáo số liệu | 5 màu | — |
 | `colorful` | Colorful Illustrative | Tiểu học, workshop | 6 màu | — |
 | `dem-dong-a` | Minh hoạ đêm Đông Á | Bìa lễ hội, văn hoá, lịch sử | 22 màu | SVG + PNG + 2 trang pptx |
-| `tech-hud` | Đêm xanh công nghệ (HUD) | Công nghệ, AI, khởi nghiệp | 19 màu | SVG + PNG (nền, quả cầu, HUD) + 4 trang pptx |
+| `tech-hud` | Đêm xanh công nghệ (HUD) | Công nghệ, AI, khởi nghiệp | 19 màu | PNG (nền 1920×1080, quả cầu tách nền) + HUD + 4 trang pptx |
 
 Phân tích chi tiết (bố cục, lý do đẹp, bảng "ô cần thay"): `../canva-presentation/references/phong-cach-canva.md` cho 8 style đầu, `phong-cach-dem-dong-a.md` và `phong-cach-tech-hud.md` cho hai style có hình.
 
@@ -60,6 +60,7 @@ kho-tai-nguyen/
 - Giữ tỷ lệ màu của style: 60–30–10 (nền – khối – nhấn); hai style tối (`dem-dong-a`, `tech-hud`) là 80–85% tối / 10–15% nhấn.
 - Mọi chữ trong slide ≥ 24 pt (32 DSL); font tiếng Việt an toàn: **Arial**, **Times New Roman**.
 - Dựng lại bằng slidep: nhớ `fontFamily: 'Arial', eaFontFamily: 'Arial'` trên `<Slide style>` (xem `canva-presentation/references/quy-tac-ky-thuat.md` mục 3).
+- **Không vẽ lại quả cầu tech-hud bằng khối vector** — dùng `styles/tech-hud/assets/tech-hud-orb.png` / `tech-hud-bg.png`; cần màu khác thì sinh ảnh mới (xem `SKILL.md`).
 - `preview.png` là ảnh mô phỏng bố cục (ghép chữ bằng Arial lên hình nền đã xuất), không phải ảnh chụp slide.
 
 ## Sinh lại kho
@@ -67,9 +68,9 @@ kho-tai-nguyen/
 ```bash
 cd scripts
 python gen_dem_dong_a.py     # -> styles/dem-dong-a/assets/*.svg, *.png (+ .slide trong canva-presentation)
-python gen_tech_hud.py       # -> styles/tech-hud/assets/*.svg, *.png (+ 4 .slide)
+python gen_tech_hud.py       # -> HUD svg/png + 4 .slide (đọc sẵn tech-hud-bg.png / tech-hud-orb.png)
 python build_kho.py          # -> palette.* + README.md cho 10 style + index.json
 python make_previews.py      # -> styles/*/preview.png (cần PIL + Arial Windows)
 ```
 
-`templates/*.pptx` dựng lại bằng `python build_templates.py` (gọi slidep + tự chạy `check_pptx.py`). Cần `pip install resvg-py` nếu muốn script tự xuất PNG từ SVG.
+`templates/*.pptx` dựng lại bằng `python build_templates.py` (gọi slidep + tự chạy `check_pptx.py`). Cần `pip install resvg-py` nếu muốn script tự xuất PNG từ SVG. `gen_tech_hud.py` đọc sẵn `tech-hud-bg.png` / `tech-hud-orb.png` trong `assets/` (ảnh raster sinh bằng mô hình tạo ảnh — script không tự sinh lại được ảnh).

@@ -36,11 +36,9 @@ Tệp: `palette.gpl` (GIMP/Inkscape/Krita), `palette.css` (biến CSS), `palette
 
 ## Tài nguyên
 
-- `assets/tech-hud-bg.svg` — Nền bìa: quầng radial + mạng lưới + quả cầu + HUD (1280×720)
-- `assets/tech-hud-bg.png` — Bản PNG 1280×720 của nền bìa
-- `assets/tech-hud-orb.svg` — Quả cầu phát sáng tách riêng (640×640, nền trong suốt)
-- `assets/tech-hud-orb.png` — Bản PNG của quả cầu
-- `assets/tech-hud-hud.svg` — Thanh HUD dưới tách riêng (1280×64, nền trong suốt)
+- `assets/tech-hud-bg.png` — Ảnh nền bìa 1920×1080 (raster) — quầng sáng, mạng lưới, quả cầu, vòng vỡ, bụi sáng; sinh bằng mô hình tạo ảnh từ ảnh tham chiếu của template
+- `assets/tech-hud-orb.png` — Quả cầu tách riêng 640×640, nền trong suốt (viền alpha mờ) — dùng cho trang nội dung
+- `assets/tech-hud-hud.svg` — Thanh HUD dưới tách riêng (1280×64, vector, nền trong suốt)
 - `assets/tech-hud-hud.png` — Bản PNG của thanh HUD
 
 Ảnh xem trước: `preview.png` (mô phỏng bố cục có chữ, 1280×720).

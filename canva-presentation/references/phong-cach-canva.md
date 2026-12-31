@@ -151,6 +151,10 @@ Không dùng `Microsoft YaHei`, `方正...`, `腾讯体...` cho chữ Việt (d�
 
 ---
 
+## 9. `trang-trong` — Collage trang trọng nhiều lớp
+
+Phân tích riêng ở `phong-cach-trang-trong.md` (7 lớp chồng, palette đỏ–vàng–kem–hồng phấn, bảng ô cần thay khi đổi chủ đề, JSX dựng lại đã chạy thử). Tóm tắt: nền gradient tối + chữ in hoa khổng lồ bị biểu tượng giữa che 15–25% + vật thể mềm ở 4 góc + 1 màu nhấn kim loại. Chỉ dùng cho bìa và trang chuyển mục.
+
 ## Quy tắc màu chung
 
 - **60–30–10:** 60% nền, 30% màu nhấn/khối, 10% màu nhấn mạnh nhất.

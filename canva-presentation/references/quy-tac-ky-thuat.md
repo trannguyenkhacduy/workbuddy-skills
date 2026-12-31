@@ -24,6 +24,8 @@ Không có ngoại lệ: nhãn nhỏ, số trang, chú thích ảnh đều phả
 
 - Chỉ dùng **Arial** và **Times New Roman** (hai font trong slidep có đủ dấu tiếng Việt).
 - Không dùng `Microsoft YaHei`, `腾讯体`, `方正...`, `黑体`, `书宋` cho chữ Việt.
+- **Bắt buộc** đặt trên `<Slide style>`: `fontFamily: 'Arial', eaFontFamily: 'Arial'` (hoặc Times New Roman cho cả hai). slidep tự thêm `<a:ea typeface="Microsoft YaHei">` cạnh font latin; font Đông Á này **thiếu toàn bộ 64 ký tự Việt hai dấu** U+1EA0–U+1EF9 (Ạ Ả Ấ Ầ Ẩ Ẫ Ậ Ắ Ằ Ẳ Ẵ Ặ Ẹ Ẻ Ẽ Ế Ề Ể Ễ Ệ Ỉ Ị Ọ Ỏ Ố Ồ Ổ Ỗ Ộ Ớ Ờ Ở Ỡ Ợ Ụ Ủ Ứ Ừ Ử Ữ Ự Ỳ Ý Ỵ Ỷ Ỹ và bản thường) nên gặp chữ như "của", "đề", "hội", "lễ" là báo `Font Microsoft YaHei lacks characters: …` và **không ghi trang**. Gán `eaFontFamily` thì cả `<a:latin>` lẫn `<a:ea>` đều là Arial → hết lỗi, kể cả khi chỉ đặt ở cấp `<Slide>` (Text con kế thừa).
+- Không "lách" bằng cách viết dạng tổ hợp (NFD): slidep vẫn báo thiếu dấu tổ hợp (U+0302, U+0300…).
 - Phân cấp bằng `fontWeight` (400/700/800), viết hoa, `letterSpacing`, không bằng cách thêm font lạ.
 
 ## 4. Ràng buộc DSL
@@ -57,6 +59,7 @@ slidep page delete "<file>.pptx" --page-indexes 2,5           # xoá trang thừ
 | `child-containment` | Con tràn ra ngoài khối cha | Kiểm tra `width` cố định của con so với cha trừ padding |
 | `zero-size-text` | Text không có nội dung hoặc khung 0 | Xoá hoặc thêm chữ |
 | Chữ Việt mất dấu | Dùng font CJK | Đổi sang Arial / Times New Roman |
+| `Font Microsoft YaHei lacks characters: …` | Thiếu `eaFontFamily` trên `<Slide>` → chữ Việt hai dấu bị kiểm bằng font Đông Á | Thêm `fontFamily: 'Arial', eaFontFamily: 'Arial'` vào style `<Slide>` |
 
 ## 7. Kiểm tra sau khi xuất
 

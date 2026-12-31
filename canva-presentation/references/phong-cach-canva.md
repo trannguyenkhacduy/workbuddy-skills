@@ -13,7 +13,7 @@ Canva dùng font riêng (Poppins, League Spartan, Anton, Playfair...). slidep ch
 | Thân bài | `Arial` | `fontWeight: 400/500`, `lineHeight: 1.3–1.4` |
 | Số liệu lớn | `Arial` | `fontWeight: 800`, cỡ 96–140 |
 
-Không dùng `Microsoft YaHei`, `方正...`, `腾讯体...` cho chữ Việt (dễ mất dấu).
+Không dùng `Microsoft YaHei`, `方正...`, `腾讯体...` cho chữ Việt (dễ mất dấu). Đặt thêm `eaFontFamily: 'Arial'` (hoặc `'Times New Roman'`) trên `<Slide style>` — xem `quy-tac-ky-thuat.md` mục 3.
 
 ## Thứ tự slide chuẩn
 
@@ -151,9 +151,22 @@ Không dùng `Microsoft YaHei`, `方正...`, `腾讯体...` cho chữ Việt (d�
 
 ---
 
-## 9. `trang-trong` — Collage trang trọng nhiều lớp
+## 9. `dem-dong-a` — Minh hoạ đêm Đông Á (lầu – sóng – hoa – én – trăng)
 
-Phân tích riêng ở `phong-cach-trang-trong.md` (7 lớp chồng, palette đỏ–vàng–kem–hồng phấn, bảng ô cần thay khi đổi chủ đề, JSX dựng lại đã chạy thử). Tóm tắt: nền gradient tối + chữ in hoa khổng lồ bị biểu tượng giữa che 15–25% + vật thể mềm ở 4 góc + 1 màu nhấn kim loại. Chỉ dùng cho bìa và trang chuyển mục.
+| Vai trò | Hex |
+|---|---|
+| Trời đêm (nền) | `#042a3e` → `#0f3c52` |
+| Xanh chàm (sóng tối, chim) | `#33477f`, `#445b8a` |
+| Xanh tím sáng (sóng, mái) | `#6f86c4`, `#728ec7` |
+| Teal ngọc (mái, vách) | `#6fa3a4`, `#a8cad5` |
+| Kem – vàng (mào sóng, vân, trăng) | `#e9e4cb`, `#fff4a8` |
+| Nhấn ấm (diềm mái, lan can) | `#f07a4f` |
+| Hoa (nhấn nhỏ) | `#f18fb6` |
+
+- **Đặc trưng:** 7 lớp (trời → sao → trăng → cành hoa → chủ thể giữa → vật bay → tiền cảnh phủ chân), lạnh 80–85% / ấm 15–20%, nét cong chung + vân đồng tâm mảnh.
+- **Dùng khi:** bìa lễ hội, văn hoá, lịch sử, chủ đề phương Đông.
+- **Tránh:** trang nội dung; nền sáng; quá 3 vật bay.
+- Phân tích đầy đủ + 2 tệp `.slide` dựng lại được (đã chạy thử): `phong-cach-dem-dong-a.md`, `mau-slide/dem-dong-a-*.slide`.
 
 ## Quy tắc màu chung
 

@@ -29,7 +29,7 @@ Chi tiết palette hex, font, bán kính bo, đồ hoạ trang trí: `references
 | `editorial` | Editorial / Opt-Out | Bảo vệ luận văn, báo cáo nghiên cứu, chủ đề "nghiêm" | Serif tiêu đề, nền off-white, đường kẻ mảnh, cột chữ hẹp |
 | `clean` | Clean Minimal Academic | Báo cáo môn học, seminar, số liệu | Trắng/xám nhạt, 1 màu nhấn, nhiều khoảng trắng, không trang trí thừa |
 | `colorful` | Colorful Illustrative | Tiểu học, workshop, nội dung cộng đồng | Nền trắng, 4–5 màu tươi, bo tròn, badge/sticker |
-| `trang-trong` | Collage trang trọng nhiều lớp | Bìa lễ, chủ đề dân tộc/quốc gia, sự kiện trang trọng | Nền tối chuyển sắc, chữ khổng lồ bị biểu tượng giữa che một phần, vật thể mềm ở 4 góc, 1 màu nhấn kim — xem `references/phong-cach-trang-trong.md` |
+| `dem-dong-a` | Minh hoạ đêm Đông Á | Bìa lễ hội, văn hoá, lịch sử, chủ đề phương Đông | Nền trời đêm teal, chủ thể công trình giữa trang, tiền cảnh sóng/mây phủ chân, 1 điểm sáng đối trọng, vật bay chéo, nét cong + vân mảnh — xem `references/phong-cach-dem-dong-a.md` |
 
 Chọn theo **người nghe và bối cảnh**, không theo sở thích: lớp nhỏ → `pastel`/`colorful`; bảo vệ/luận văn → `editorial`/`clean`; báo cáo nhóm có luận điểm → `bold-geo`; tổng hợp nhiều mục → `bento`.
 
@@ -87,7 +87,7 @@ Script báo: số slide, cỡ chữ nhỏ nhất (pt), danh sách font, số ch�
 
 1. Canvas 1280×720; chỉ `display: 'flex'`; không `grid`, không `calc()`; file `.slide` kết thúc bằng biểu thức `<Slide>`.
 2. `fontSize` DSL ≥ **32** cho mọi chữ (tương đương 24 pt PowerPoint; 1 DSL px = 0,75 pt). Tiêu đề slide 40–48, tiêu đề trang bìa 72–96, số liệu lớn 96–140.
-3. Font tiếng Việt: **Arial** (sans) và **Times New Roman** (serif) — hai font duy nhất có đủ dấu tiếng Việt trong slidep. Không dùng font CJK (Microsoft YaHei, 方正...) cho chữ Việt.
+3. Font tiếng Việt: **Arial** (sans) và **Times New Roman** (serif) — hai font duy nhất có đủ dấu tiếng Việt trong slidep. Không dùng font CJK (Microsoft YaHei, 方正...) cho chữ Việt. **Bắt buộc** đặt `fontFamily: 'Arial', eaFontFamily: 'Arial'` trên `<Slide style>`: nếu thiếu, slidep kiểm chữ Việt hai dấu (Ề, Ộ, Ủ, Ạ…) bằng font Đông Á mặc định Microsoft YaHei và báo `Font Microsoft YaHei lacks characters`.
 4. Vùng an toàn: `padding` 48–64; tổng chiều cao nội dung ≤ `720 − 2×padding`; hình trang trí tuyệt đối phải nằm trọn trong canvas để không bị cảnh báo tràn.
 5. Mỗi slide một thông điệp; mỗi đoạn chữ ≤ 2 dòng, ≤ 12 từ mỗi dòng; không dán đoạn văn lên slide.
 6. Không bịa số liệu, không bịa nguồn. Thiếu số thì ghi rõ "số liệu minh hoạ" trong báo cáo ngoài slide.
